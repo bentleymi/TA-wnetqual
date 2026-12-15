@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "Windows Network Link Quality Add-on",
+    "id": {
+      "group": null,
+      "name": "TA-wnetqual",
+      "version": "0.0.1"
+    },
+    "author": [
+      {
+        "name": "Michael \"JKat54\" Bentley",
+        "email": "michael@bentleypc.com",
+        "company": "BentleyPC LLC"
+      }
+    ],
+    "releaseDate": "12/15/2026",
+    "description": "Collects per-adapter link quality via Get-NetAdapter/Get-NetAdapterStatistics (virtual adapters skipped): speed, carrier/operstate, MTU, and rx/tx bytes, packets, errors and dropped counters, plus link-flap detection between cycles via a state file (the TA-netqual analog). Emits JSON status events to index=main (sourcetype wnetqual:status) and flat numeric metrics to index=metrics (sourcetype wnetqual:metrics) every 60s, with overview and metrics dashboards. Collectors are PowerShell scripts invoked through batch shims (no Python runtime required on Universal Forwarders).",
+    "classification": {
+      "intendedAudience": "IT",
+      "categories": [
+        "Network Monitoring",
+        "IT Operations"
+      ],
+      "developmentStatus": "Development/Beta"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": "Source Available - Free personal use, commercial use requires paid license from BentleyPC LLC",
+      "text": "LICENSE",
+      "uri": null
+    },
+    "privacyPolicy": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "releaseNotes": [
+      {
+        "version": "0.0.1",
+        "date": "12/15/2026",
+        "notes": "Initial release: per-adapter link quality and error/drop counters, link-flap detection, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards, license stack (beacon, License page, TA-LIC-VIZ panels)."
+      }
+    ]
+  }
+}

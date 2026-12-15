@@ -1,0 +1,8 @@
+<application>
+  <nav>
+    <view name="wnetqual_overview" />
+    <view name="wnetqual_metrics" />
+    <search label="TA-wnetqual Events" search="index=main sourcetype=wnetqual:status" />
+    <view name="license" />
+  </nav>
+</application>

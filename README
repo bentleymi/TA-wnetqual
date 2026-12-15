@@ -1,0 +1,54 @@
+TA-wnetqual
+===========
+
+Collects per-adapter network link quality via Get-NetAdapter and
+Get-NetAdapterStatistics (virtual/daemon adapters skipped): speed (parsed
+from LinkSpeed to Mbps), carrier/operstate, MTU, and rx/tx bytes, packets,
+errors, and dropped counters. Link-flap detection mirrors TA-netqual: a
+state file (%ProgramData%\TA-wnetqual\state.json) records per-adapter up
+state between cycles; an adapter that was up and is now down is a flap ->
+status "alarm". The 60s interval (mirroring TA-netqual) keeps flap
+detection sensitive; state-write failures degrade gracefully (no flap
+detection, status stays ok).
+
+Emits JSON status events to index=main (sourcetype wnetqual:status) and
+flat numeric metrics to index=metrics (sourcetype wnetqual:metrics) with
+per-adapter metric prefixes (e.g. ethernet_speed_mbps,
+ethernet_rx_errors), plus overview and metrics dashboards and the full
+BentleyPC license stack.
+
+Architecture note (Windows family)
+----------------------------------
+Collectors are PowerShell (.ps1) invoked through two-line batch shims (.bat)
+registered as script:// inputs - Windows UFs ship no Python. Shared logic
+lives in wnetqual_common.ps1. Golden JSON fixtures captured from a live
+Windows Server 2025 VM live in tests/fixtures and are unit-tested on the
+build host (pytest tests/).
+
+Status event shape (index=main, sourcetype=wnetqual:status)
+-----------------------------------------------------------
+    {"status":"ok|alarm|absent|error","iface_total":N,"link_flaps":[names],
+     "ifaces":{"<Name>":{"speed_mbps":N,"carrier":0|1,"operstate":S,
+     "operstate_up":0|1,"mtu":N|null,"up":0|1,
+     "counters":{"rx_bytes":N,"tx_bytes":N,"rx_packets":N,"tx_packets":N,
+      "rx_errors":N,"tx_errors":N,"rx_dropped":N,"tx_dropped":N}},...},
+     "collected":"<UTC ISO8601>"}
+
+Metrics event shape (index=metrics, sourcetype=wnetqual:metrics)
+----------------------------------------------------------------
+    {"iface_total":N,"<iface_sfx>_speed_mbps":N,"<iface_sfx>_carrier":0|1,
+     "<iface_sfx>_operstate_up":0|1,"<iface_sfx>_rx_errors":N,...}
+
+Index-time config: props.conf sets INDEXED_EXTRACTIONS = json (lowercase!)
+and KV_MODE = none for the metrics sourcetype, TRANSFORMS metric_name="wnetqual",
+and METRIC-SCHEMA-TRANSFORMS with measures _NUMS_EXCEPT_ host.
+
+Deployment
+----------
+See specs/2026-12-15-windows-ta-family-ops.md (receiver + UF runbook,
+icacls/CRLF/restart steps, receiver-local overrides, license stack).
+
+License
+-------
+Source-available; see LICENSE. Commercial use requires a paid license from
+BentleyPC LLC.

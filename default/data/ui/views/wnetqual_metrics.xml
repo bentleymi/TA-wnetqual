@@ -1,0 +1,96 @@
+<dashboard version="1.1" theme="light">
+  <label>TA-wnetqual Metrics</label>
+  <description>Index-time metrics over index=metrics (sourcetype wnetqual:metrics); series prefixed 'wnetqual.' with per-adapter name prefixes.</description>
+  <!-- TA-LIC-VIZ: keep this block; do not hand-edit -->
+  <row>
+    <panel>
+      <title>License status (TA-wnetqual)</title>
+      <single>
+        <search>
+          <query>index=main sourcetype="ta_license:status" app="TA-wnetqual" [| rest /services/server/info | eval host=splunk_server | fields host] earliest=-3h | stats latest(status) as st | eval value=if(st==&quot;active&quot;,"Licensed","Unlicensed") | table value</query>
+          <done>
+            <condition match="$result.value$ == &quot;Licensed&quot;">
+              <eval token="wnetqual_lic_ok">"1"</eval>
+              <unset token="wnetqual_lic_missing"/>
+            </condition>
+            <condition>
+              <eval token="wnetqual_lic_missing">"1"</eval>
+              <unset token="wnetqual_lic_ok"/>
+            </condition>
+          </done>
+        </search>
+        <option name="mapping">[{"color":"#2e7d32","value":"Licensed"},{"color":"#c62828","value":"Unlicensed"}]</option>
+        <option name="underLabel">key beacon within 24h - click to open the License page</option>
+        <drilldown>
+          <link>/app/TA-wnetqual/license</link>
+        </drilldown>
+      </single>
+    </panel>
+    <panel depends="$wnetqual_lic_ok$">
+      <title>Licensed</title>
+      <single>
+        <search>
+          <query>| makeresults | eval value="Licensed" | fields value</query>
+        </search>
+        <option name="drilldown">none</option>
+        <option name="mapping">[{"color":"#2e7d32","value":"Licensed"}]</option>
+        <option name="underLabel">Thanks for supporting BentleyPC development!</option>
+      </single>
+    </panel>
+    <panel depends="$wnetqual_lic_missing$">
+      <title>Commercial use of TA-wnetqual requires a paid license (evaluation, personal, lab use free)</title>
+      <table>
+        <search><query>| makeresults | eval buy="Buy License at bentleypc.com/TA-wnetqual", terms="License and Terms at bentleypc.com/TA-wnetqual/LICENSE.html" | fields buy terms</query></search>
+        <option name="drilldown">cell</option>
+        <option name="rowNumbers">false</option>
+        <option name="count">0</option>
+        <drilldown>
+          <condition field="buy"><link target="_blank">/static/app/TA-wnetqual/buy_license_wnetqual_metrics.html</link></condition>
+          <condition field="terms"><link target="_blank">/static/app/TA-wnetqual/buy_terms_wnetqual_metrics.html</link></condition>
+        </drilldown>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>All wnetqual.* series</title>
+      <chart>
+        <search>
+          <query>| mstats avg("wnetqual.*") as "v*" where index=metrics by metric_name span=10m
+| rename v* as "wnetqual.*"</query>
+          <done/>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.chart.nullValueRendering">connect</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Adapter link state (carrier / operstate up)</title>
+      <chart>
+        <search>
+          <query>| mstats avg("wnetqual.*_carrier") as "v*" avg("wnetqual.*_operstate_up") as "u*" where index=metrics by metric_name span=10m
+| rename v* as "wnetqual.*" u* as "wnetqual.*"</query>
+          <done/>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.chart.nullValueRendering">connect</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Adapters reporting (iface_total)</title>
+      <chart>
+        <search>
+          <query>| mstats avg("wnetqual.iface_total") as iface_total where index=metrics by metric_name span=10m</query>
+          <done/>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.chart.nullValueRendering">connect</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+</dashboard>

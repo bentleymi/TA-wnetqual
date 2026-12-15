@@ -1,0 +1,1 @@
+{"status":"ok","iface_total":1,"link_flaps":[],"ifaces":{"Ethernet":{"speed_mbps":1000,"carrier":1,"operstate":"Up","operstate_up":1,"mtu":null,"up":1,"counters":{"rx_bytes":10893854,"tx_bytes":12496554,"rx_packets":31343,"tx_packets":24859,"rx_errors":0,"tx_errors":0,"rx_dropped":0,"tx_dropped":0}}},"collected":"2026-12-15T20:43:59Z"}
