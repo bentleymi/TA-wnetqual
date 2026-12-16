@@ -35,12 +35,10 @@
       "text": null,
       "uri": null
     },
-    "releaseNotes": [
-      {
-        "version": "0.0.1",
-        "date": "12/15/2026",
-        "notes": "Initial release: per-adapter link quality and error/drop counters, link-flap detection, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards, license stack (beacon, License page, TA-LIC-VIZ panels)."
-      }
-    ]
+    "releaseNotes": {
+      "version": "0.0.1",
+      "date": "12/15/2026",
+      "notes": "Initial release: per-adapter link quality and error/drop counters, link-flap detection, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards, license stack (beacon, License page, TA-LIC-VIZ panels)."
+    }
   }
 }
