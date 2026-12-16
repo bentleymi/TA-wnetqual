@@ -14,15 +14,14 @@
         "company": "BentleyPC LLC"
       }
     ],
-    "releaseDate": "12/15/2026",
+    "releaseDate": "11/18/2026",
     "description": "Collects per-adapter link quality via Get-NetAdapter/Get-NetAdapterStatistics (virtual adapters skipped): speed, carrier/operstate, MTU, and rx/tx bytes, packets, errors and dropped counters, plus link-flap detection between cycles via a state file (the TA-netqual analog). Emits JSON status events to index=main (sourcetype wnetqual:status) and flat numeric metrics to index=metrics (sourcetype wnetqual:metrics) every 60s, with overview and metrics dashboards. Collectors are PowerShell scripts invoked through batch shims (no Python runtime required on Universal Forwarders).",
     "classification": {
       "intendedAudience": "IT",
       "categories": [
-        "Network Monitoring",
         "IT Operations"
       ],
-      "developmentStatus": "Development/Beta"
+      "developmentStatus": "Production/Latest"
     },
     "commonInformationModels": null,
     "license": {
@@ -36,8 +35,8 @@
       "uri": null
     },
     "releaseNotes": {
-      "name": "0.0.1",
-      "text": "Initial release: per-adapter link quality and error/drop counters, link-flap detection, status and metrics scripted inputs (PowerShell via batch shim), overview and metrics dashboards, license stack (beacon, License page, TA-LIC-VIZ panels).",
+      "name": null,
+      "text": null,
       "uri": null
     }
   },
